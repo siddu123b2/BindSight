@@ -1,0 +1,43 @@
+body[data-route='/'] #background {
+  background:
+    linear-gradient(153deg,transparent 40%,#9f737613 42%,transparent 45%,transparent 55%,#fff3df66 58%,transparent 62%),
+    radial-gradient(ellipse at 73% 27%,#fff2e7 0%,#fae0d8 32%,transparent 67%),
+    linear-gradient(115deg,#dfaeb3,#f3cfcf 58%,#efd1c8);
+}
+body[data-route='/'] #background::before {
+  content:'';position:absolute;left:74.5%;top:83%;width:min(29vw,50vh);height:4%;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(ellipse,#936b6270,transparent 69%);filter:blur(6px);
+}
+body[data-route='/'] #background canvas{position:relative}
+body[data-route='/'] .hero-copy{width:61%;text-shadow:none;margin:auto auto auto 0}
+.home .fluid-headline{font-family:Georgia,'Times New Roman',serif;font-size:clamp(42px,min(5.5vw,12vh),112px);letter-spacing:-.056em;line-height:1.05;color:#181311}
+.home .fluid-headline span:last-child{font-weight:400}
+.home .pill-link{margin-top:clamp(22px,3.3vh,38px);padding:13px 25px;background:#fff6e9;color:#201917}
+body[data-route='/'] #menu-toggle{height:49px;width:49px;min-width:49px;border-radius:50%;background:#fff5e8}
+p.guest-link{text-decoration:none;line-height:1.65;font-size:14.5px;color:#5c534d;margin:0 0 26px}
+body.atom-hover #cursor span svg{transform:scale(1.22) rotate(-6deg);transition:transform .18s}
+@media(max-width:700px){
+  body[data-route='/'] .hero-copy{width:100%;text-align:center;margin:clamp(12px,5svh,54px) auto auto}
+  .home .fluid-headline{text-align:center;font-size:clamp(31px,8.6vw,60px)}
+  .home .pill-link{margin-top:18px}
+  body[data-route='/'] #background::before{left:50%;top:86%;width:50vw}
+}
+
+header .brand{
+  display:inline-flex;align-items:center;gap:.26em;white-space:nowrap;
+  font:400 clamp(28px,2.35vw,38px)/1 Georgia,'Times New Roman',serif;
+  letter-spacing:-.065em;text-decoration:none;
+}
+.brand-name i{font-weight:400;letter-spacing:-.075em}
+.brand-symbol{
+  position:relative;display:inline-block;width:.86em;height:.86em;
+  background:radial-gradient(circle at 50% 50%,currentColor 0 8%,transparent 10%);
+}
+.brand-symbol::before,.brand-symbol::after{
+  content:'';position:absolute;inset:2% 26%;border:1.5px solid currentColor;
+  border-radius:50%;transform:rotate(46deg);
+}
+.brand-symbol::after{transform:rotate(-46deg)}
+header .brand:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+@media(min-width:701px){.home .fluid-headline span{white-space:nowrap}}

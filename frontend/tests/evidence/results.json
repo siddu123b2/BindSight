@@ -1,0 +1,50 @@
+{
+  "redirectsWhenSignedOut": {
+    "/": "/login",
+    "/project": "/login",
+    "/about": "/login",
+    "/account": "/login",
+    "/notebook": "/login",
+    "/notepad": "/login"
+  },
+  "loginFormVisible": true,
+  "guestLinkIsLink": 0,
+  "afterRegister": "/",
+  "signedInBodyClass": true,
+  "homeHeadline": "Experience the binding from sequence",
+  "canvasPresent": 1,
+  "sceneRespondsToCursor": true,
+  "heroExtras": 0,
+  "distinctSceneColours": 1,
+  "menuLinks": [
+    "Home → /",
+    "Project → /project",
+    "About → /about",
+    "Account → /account"
+  ],
+  "oldNotepadUrlGoesTo": "/account",
+  "notebookHeading": "Notebook",
+  "notebookTitle": "Account · BindSight",
+  "accountEmail": "check1796564344526@bindsight.test",
+  "accountLogoutButtons": 1,
+  "aboutSections": [
+    "How to use BindSight",
+    "Choosing a dataset",
+    "How prediction quality is measured",
+    "What the evidence does and does not show",
+    "Explore the pair. Understand the evidence."
+  ],
+  "modelTableRows": 3,
+  "modelTableSample": "Davis\t0.7161\t0.8462\t0.6222",
+  "comparisonRows": 3,
+  "comparisonBars": 3,
+  "comparisonSample": "Davis | Always predict the training average | 0.751 | This build | 0.716 | Published Perceiver CPI | 0.463",
+  "checkpointDrops": [
+    "−56.3% validation MSE",
+    "−68.7% validation MSE",
+    "−50.8% validation MSE"
+  ],
+  "mobileLandsOn": "/login",
+  "mobileOverflow": 0,
+  "pageErrors": []
+}

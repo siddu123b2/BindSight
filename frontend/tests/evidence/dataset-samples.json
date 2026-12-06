@@ -1,0 +1,58 @@
+{
+  "davis": {
+    "labels": [
+      "EGFR · 10.00 pKd · solved complex 9os6",
+      "IRAK4 · 8.77 pKd · experimental structure on record",
+      "MAP2K1 · 8.46 pKd · experimental structure on record",
+      "MAPK14 · 7.57 pKd · solved complex 3lfa",
+      "CSNK2A1 · 6.05 pKd · experimental structure on record"
+    ],
+    "details": [
+      "Epidermal growth factor receptor · 1210 residues · measured 10.00 pKd in the laboratory.",
+      "Interleukin-1 receptor-associated kinase 4 · 460 residues · measured 8.77 pKd in the laboratory.",
+      "Dual specificity MAP kinase kinase 1 (MEK1) · 393 residues · measured 8.46 pKd in the laboratory.",
+      "Mitogen-activated protein kinase 14 (p38 alpha) · 360 residues · measured 7.57 pKd in the laboratory.",
+      "Casein kinase II subunit alpha · 391 residues · measured 6.05 pKd in the laboratory."
+    ],
+    "distinctGenes": 5,
+    "distinctSequences": 5
+  },
+  "kiba": {
+    "labels": [
+      "EGFR · 17.20 KIBA · experimental structure on record",
+      "BRAF · 15.52 KIBA · experimental structure on record",
+      "INSR · 14.99 KIBA · experimental structure on record",
+      "MAP2K1 · 14.40 KIBA · experimental structure on record",
+      "CDK2 · 11.44 KIBA · solved complex 1w0x"
+    ],
+    "details": [
+      "Epidermal growth factor receptor · 1210 residues · measured 17.20 KIBA in the laboratory.",
+      "Serine/threonine-protein kinase B-raf · 766 residues · measured 15.52 KIBA in the laboratory.",
+      "Insulin receptor · 1382 residues · measured 14.99 KIBA in the laboratory.",
+      "Dual specificity MAP kinase kinase 1 (MEK1) · 393 residues · measured 14.40 KIBA in the laboratory.",
+      "Cyclin-dependent kinase 2 · 298 residues · measured 11.44 KIBA in the laboratory."
+    ],
+    "distinctGenes": 5,
+    "distinctSequences": 5
+  },
+  "metz": {
+    "labels": [
+      "JAK2 · 9.90 pKi · experimental structure on record",
+      "EGFR · 8.70 pKi · experimental structure on record",
+      "SYK · 8.50 pKi · experimental structure on record",
+      "MAP2K1 · 8.30 pKi · experimental structure on record",
+      "CHEK1 · 6.90 pKi · solved complex 4fta"
+    ],
+    "details": [
+      "Tyrosine-protein kinase JAK2 · 1132 residues · measured 9.90 pKi in the laboratory.",
+      "Epidermal growth factor receptor · 1210 residues · measured 8.70 pKi in the laboratory.",
+      "Tyrosine-protein kinase SYK · 635 residues · measured 8.50 pKi in the laboratory.",
+      "Dual specificity MAP kinase kinase 1 (MEK1) · 393 residues · measured 8.30 pKi in the laboratory.",
+      "Serine/threonine-protein kinase Chk1 · 476 residues · measured 6.90 pKi in the laboratory."
+    ],
+    "distinctGenes": 5,
+    "distinctSequences": 5
+  },
+  "pageErrors": [],
+  "failures": []
+}

@@ -1,0 +1,92 @@
+/* Keep the hover shape in its link's own coordinate system as the header reflows. */
+body[data-route="/"] header nav {gap:2px;margin-right:12px}
+body[data-route="/"] header nav a {
+  isolation:isolate;display:grid;place-items:center;min-height:44px;padding:0 .86em;
+  font:400 clamp(16px,1.2vw,19px)/1.1 "DM Sans",Arial,sans-serif;
+  letter-spacing:-.04em;text-decoration:none;color:inherit;
+}
+body[data-route="/"] header nav a::before {
+  content:"";position:absolute;inset:5px 0;border:1px solid currentColor;border-radius:52% / 65%;
+  background:#fff5ed55;opacity:0;transform:translateX(var(--entry,0%)) scale(.65,.45);
+  transition:transform .34s cubic-bezier(.2,.85,.25,1.14),opacity .18s;
+}
+body[data-route="/"] header nav a:is(:hover,:focus-visible)::before {opacity:1;transform:translateX(0) scale(1)}
+body[data-route="/"] header nav a[aria-current] .nav-word {font-style:italic}
+.nav-word {display:block}
+body[data-route="/"] header nav .nav-word,#menu .nav-word {transition:transform .32s,opacity .24s}
+body[data-route="/"] header nav a::after,#menu a::after {
+  content:attr(data-label) / "";position:absolute;pointer-events:none;
+  font-family:"Instrument Serif",Georgia,serif;font-style:italic;opacity:0;transform:translateY(.7em);
+  transition:transform .34s cubic-bezier(.22,.76,.25,1),opacity .24s;
+}
+body[data-route="/"] header nav a:is(:hover,:focus-visible)::after,#menu a:is(:hover,:focus-visible)::after {transform:none;opacity:1}
+body[data-route="/"] header nav a:is(:hover,:focus-visible) .nav-word,#menu a:is(:hover,:focus-visible) .nav-word {transform:translateY(-.65em);opacity:0}
+body[data-route="/"] #menu-toggle,.menu-open #menu-toggle {
+  display:grid;place-content:center;border-radius:50%;width:53px;min-width:0;height:53px;padding:0;
+}
+.menu-open {overflow:hidden}
+.menu-open header .brand,.menu-open header nav {pointer-events:none}
+.menu-open header nav {visibility:hidden}
+#menu {width:clamp(430px,41vw,760px);padding:74px clamp(32px,6vw,100px) 36px;overscroll-behavior:contain}
+#menu:not([hidden]) {display:flex;flex-direction:column}
+#menu nav {align-items:flex-start;gap:.12em;margin:auto 0;padding:18px 0}
+#menu a,#menu a:hover {
+  display:grid;align-items:center;font:400 clamp(44px,min(6.25vw,10vh),100px)/1.06 "Instrument Serif",Georgia,serif;
+  letter-spacing:-.045em;text-decoration:none;color:inherit;overflow:hidden;padding:0 .12em .06em 0;
+}
+#menu a[aria-current] {font-family:"DM Sans",Arial,sans-serif;text-decoration:underline;text-underline-offset:.08em;text-decoration-thickness:.045em}
+#menu a::after {inset:0 auto auto 0}
+#menu p {margin:0}
+#menu-backdrop {opacity:0}
+body.custom-pointer:not(.menu-open),body.custom-pointer:not(.menu-open) :is(.home,header,.world-hero,.home a,header a) {cursor:none}
+#cursor[data-shape] {
+  inset:0 auto auto 0;margin:0;width:0;height:0;background:none;border:0;scale:1;
+  mix-blend-mode:normal;transition:none;pointer-events:none;
+}
+body.menu-open #cursor,#cursor[hidden] {display:none}
+#cursor[data-shape=hand] span {display:block;width:26px;transform:translate(-35%,-7%) rotate(-12deg);transition:rotate .12s,scale .12s;transform-origin:35% 7%}
+#cursor[data-shape=hand] svg {width:26px;height:31px;filter:drop-shadow(0 1px 1px #0003)}
+#cursor[data-shape=hand][data-state=link] span {rotate:10deg}
+#cursor[data-shape=hand].pressed span {scale:.86}
+body[data-route="/about"] #cursor[data-shape=world] span {display:none}
+#cursor[data-shape=world]::before,#cursor[data-shape=world]::after {
+  content:"";position:absolute;left:-12px;top:-9px;width:24px;height:18px;border:1px solid white;border-radius:50%;
+}
+#cursor[data-shape=world]::after {transform:scaleX(.45);background:linear-gradient(transparent 47%,white 49% 52%,transparent 54%)}
+#cursor[data-shape=world].pressed::before {transform:scale(.85)}
+.world-hero {align-items:center;text-align:center;justify-content:center;background:none;position:relative;touch-action:pan-y}
+.world-hero h1 {color:#f3f2ed;font-size:clamp(44px,7.8vw,140px);letter-spacing:-.065em;text-shadow:0 2px 20px #12171e;margin:0}
+.world-hero h1 span,.world-hero h1 em {display:inline}
+.world-hero h1 em {color:inherit;font-weight:400}
+.world-hero .pill-link {position:absolute;bottom:15svh}
+.world-reading {background:linear-gradient(105deg,#101d23ed,#101d23d1)}
+.world-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,30px);max-width:1320px;margin:auto;padding:50px 5vw}
+.world-grid .world-card.chapter {
+  display:block;min-width:0;margin:0;padding:clamp(20px,2.4vw,38px);border:1px solid #d8fff545;border-radius:26px;
+  background:linear-gradient(145deg,#bedfd522,#73999f0a 55%,#95bac616);
+  backdrop-filter:blur(14px);box-shadow:inset 0 1px 1px #e7fffb4a,0 15px 32px #08111644;
+  transform:perspective(850px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  transition:transform .28s ease-out,border-color .2s;
+}
+.world-card:is(:hover,:focus-visible) {border-color:#c0e9e590}
+.world-card:focus-visible {outline:2px solid #bfdad3;outline-offset:4px}
+.world-card h2 {font-size:clamp(28px,2.8vw,43px);margin:0 0 .65em}
+.world-card p {font-size:16px;line-height:1.6}
+.world-card p:last-child {margin-bottom:0}
+@media(min-width:901px){.world-grid .world-card:nth-child(2){grid-column:2;grid-row:1 / span 2}}
+@media(max-width:900px){.world-grid {grid-template-columns:1fr}.world-card p{max-width:65ch}}
+@media(max-width:700px){
+  body[data-route="/"] header nav {display:none!important}
+  #menu {width:100%;padding:82px 10% 28px}
+  #menu a,#menu a:hover {font-size:clamp(44px,min(18vw,10vh),88px)}
+  .world-hero h1 span,.world-hero h1 em {display:block}
+}
+@media(prefers-reduced-motion:reduce){
+  #menu a::after,#menu .nav-word,body[data-route="/"] header nav a::before,body[data-route="/"] header nav a::after,body[data-route="/"] header nav .nav-word,.world-grid .world-card.chapter {transition:none}
+  .world-grid .world-card.chapter {transform:none}
+}
+.reading-points {margin:0;padding-inline-start:1.35em;max-width:64ch;font-size:clamp(17px,1.3vw,21px);line-height:1.65}
+.reading-points li+li {margin-top:.8em}
+.reading-points li::marker {color:#b6d1c9}
+#service-diagnostics {background:transparent;border:0;padding:0}
+#service-diagnostics summary {font-weight:400}

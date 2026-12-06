@@ -1,0 +1,26 @@
+case                             model      score  band             spread  seconds
+--------------------------------------------------------------------------------------
+aspirin + ABL1 kinase            davis      5.103  weak binder      0.150     1.1
+imatinib + ABL1 kinase           davis      5.075  weak binder      0.130     1.8
+staurosporine + CDK2             kiba      13.834  strong binder    0.390     1.0
+caffeine + CDK2                  metz       5.545  weak binder      0.151     0.8
+gefitinib + CDK2                 kiba      11.317  moderate binder  0.241     0.9
+ibuprofen + carbonic anhydr.     metz       6.053  moderate binder  0.172     0.9
+dasatinib + short kinase         davis      5.067  weak binder      0.152     1.1
+ethanol (tiny) + CDK2            davis      5.142  weak binder      0.130     0.7
+
+distinct scores: 8 of 8
+
+Rejected input (these SHOULD fail):
+  invalid SMILES         HTTP 422  'this-is-not-a-molecule' is not a valid SMILES string. Example: CC(=O)Oc1ccccc1C(=O)O (asp
+  digits in protein      HTTP 422  Value error, Enter at least 20 amino acids (received 11).
+  empty compound         HTTP 422  Please enter a compound as a SMILES string.
+
+Determinism (same input twice):
+  5.103 then 5.103 -> identical: True
+
+Scope warnings on an out-of-family protein (carbonic anhydrase + ibuprofen):
+  - This compound is less like the metz training compounds than almost all of them are like each other (closest match 0.24, 
+  - This protein is less like the metz training proteins than almost all of them are like each other (closest match 0.06, ty
+  - The model distinguishes compounds far better than proteins: with the compound held fixed, its ranking of proteins is clo
+  similarity_to_training: {'compound': 0.235, 'protein': 0.056, 'in_scope_floor': {'compound': 0.305, 'protein': 0.102}}

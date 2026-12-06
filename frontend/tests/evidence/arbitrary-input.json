@@ -1,0 +1,22 @@
+{
+  "typedPairScore": "11.212 KIBA score",
+  "typedPairBand": "Moderate Binder",
+  "datasetEchoed": "Affinity model input: all 298 residues.",
+  "assistAnswer": "This is a moderate result. On the KIBA scale, the model predicts a score of 11.212, which falls into the moderate binder category.\n\nRegarding trust, you should be cautious. First, this is a prediction from a model, not an experimental measurement. Second, the ",
+  "assistFollowUp": "It matters because it changes how you should interpret the result. When a model doesn't \"see\" the binding site, it is essentially making a guess based on the general characteristics of the protein and the compound, rather than analyzing the specific chemical f",
+  "assistBubbles": 4,
+  "assistStartersHidden": true,
+  "structureStatus": "Predicted docking pose available.",
+  "secondPairScore": "5.090 pKd",
+  "threadClearedOnNewPair": 0,
+  "notebookEntries": 2,
+  "notebookScores": [
+    "5.090 pKd",
+    "11.212 KIBA score"
+  ],
+  "notebookDatasets": [
+    "DAVIS",
+    "KIBA"
+  ],
+  "pageErrors": []
+}

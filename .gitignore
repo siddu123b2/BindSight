@@ -1,0 +1,48 @@
+# Environments and dependencies
+.venv/
+venv/
+env/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Build output
+dist/
+build/
+
+# Runtime state: server logs, ports, job working directories, the Assist key
+.runtime/
+processed/
+*.log
+
+# Local databases (accounts and prediction history)
+*.db
+*.sqlite
+*.sqlite3
+
+# Datasets. The raw CSVs are ~140 MB and the cleaned copies are rebuilt from them
+# by backend/data/prepare_datasets.py. See docs/datasets.md for where to obtain them.
+backend/reference/data/*.csv
+backend/data/*.csv
+!backend/data/logs/*.csv
+
+# Cached protein structures downloaded from RCSB on demand
+backend/data/structures/cache/
+
+# Training artefacts. Runs are reproduced from research/ with fixed seeds.
+research/**/runs/
+research/**/kaggle_output/
+research/**/kaggle_upload/
+research/**/colab_upload/
+research/**/esm_cache/
+research/**/*.npz
+research/**/*.zip
+events.out.tfevents.*
+
+# Editor and operating system
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

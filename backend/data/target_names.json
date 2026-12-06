@@ -1,0 +1,82 @@
+{
+ "O14757": {
+  "gene": "CHEK1",
+  "name": "Serine/threonine-protein kinase Chk1"
+ },
+ "O14965": {
+  "gene": "AURKA",
+  "name": "Aurora kinase A"
+ },
+ "O60674": {
+  "gene": "JAK2",
+  "name": "Tyrosine-protein kinase JAK2"
+ },
+ "P00533": {
+  "gene": "EGFR",
+  "name": "Epidermal growth factor receptor"
+ },
+ "P06213": {
+  "gene": "INSR",
+  "name": "Insulin receptor"
+ },
+ "P08581": {
+  "gene": "MET",
+  "name": "Hepatocyte growth factor receptor"
+ },
+ "P15056": {
+  "gene": "BRAF",
+  "name": "Serine/threonine-protein kinase B-raf"
+ },
+ "P24941": {
+  "gene": "CDK2",
+  "name": "Cyclin-dependent kinase 2"
+ },
+ "P28482": {
+  "gene": "MAPK1",
+  "name": "Mitogen-activated protein kinase 1 (ERK2)"
+ },
+ "P29317": {
+  "gene": "EPHA2",
+  "name": "Ephrin type-A receptor 2"
+ },
+ "P42336": {
+  "gene": "PIK3CA",
+  "name": "PI3-kinase catalytic subunit alpha"
+ },
+ "P43405": {
+  "gene": "SYK",
+  "name": "Tyrosine-protein kinase SYK"
+ },
+ "P48736": {
+  "gene": "PIK3CG",
+  "name": "PI3-kinase catalytic subunit gamma"
+ },
+ "P49841": {
+  "gene": "GSK3B",
+  "name": "Glycogen synthase kinase-3 beta"
+ },
+ "P68400": {
+  "gene": "CSNK2A1",
+  "name": "Casein kinase II subunit alpha"
+ },
+ "Q02750": {
+  "gene": "MAP2K1",
+  "name": "Dual specificity MAP kinase kinase 1 (MEK1)"
+ },
+ "Q06187": {
+  "gene": "BTK",
+  "name": "Tyrosine-protein kinase BTK"
+ },
+ "Q13627": {
+  "gene": "DYRK1A",
+  "name": "Dual specificity tyrosine-regulated kinase 1A"
+ },
+ "Q16539": {
+  "gene": "MAPK14",
+  "name": "Mitogen-activated protein kinase 14 (p38 alpha)"
+ },
+ "Q9NWZ3": {
+  "gene": "IRAK4",
+  "name": "Interleukin-1 receptor-associated kinase 4"
+ }
+}

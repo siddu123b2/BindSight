@@ -1,0 +1,13 @@
+{
+  "landedOn": "/",
+  "stillOnProject": "/project",
+  "smilesLoaded": "C=CC(=O)Nc1cc2c(Nc3ccc(F)c(Cl)c3)ncn",
+  "sequenceLength": 1210,
+  "score": "8.715 pKd",
+  "band": "Strong Binder",
+  "structureStatus": "Predicted docking pose available.",
+  "notebookStatus": "1 of 1 saved predictions",
+  "notebookEntries": 1,
+  "notebookFirstScore": "8.715 pKd",
+  "pageErrors": []
+}

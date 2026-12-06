@@ -1,0 +1,310 @@
+﻿/* The About page: BindSight World.
+   A dark room with a live WebGL globe behind it, following the composition observed at
+   unseen.co/world/ on 2026-12-06. The entrance leaves the scene open; the reading column sits
+   on a scrim, because measured figures have to stay legible over a moving background. */
+
+body[data-route='/about']{
+  background:#07090a;color:#e7eeeb;
+  --bw-dim:#91a7a3;
+  --bw-line:#ffffff1f;
+  --bw-glass:#ffffff0a;
+  --bw-accent:#edc3bd;
+  --bw-green:#79d9b6;
+  --line:#ffffff26;
+}
+body[data-route='/about'] #background{background:#07090a;display:block}
+body[data-route='/about'] .grain{opacity:.05}
+body[data-route='/about'] ::selection{background:#edc3bd;color:#0a0f10}
+body[data-route='/about'] .brand,body[data-route='/about'] header nav a{color:#f1f5f3}
+body[data-route='/about'] footer{background:#07090af2;border-top:1px solid var(--bw-line);color:#9db0ac}
+body[data-route='/about'] .pill-link{background:#f3f6f4;color:#0d1413;font-weight:500}
+body[data-route='/about'] .pill-link:hover{background:#fff}
+body.world-dragging{cursor:grabbing}
+body.world-dragging *{cursor:grabbing!important}
+
+/* ------------------------------------------------------------------ entrance ---- */
+
+body[data-route='/about'] .bw-entrance{
+  min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:130px 6vw 120px;position:relative;background:none;
+}
+body[data-route='/about'] .bw-entrance::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(58% 42% at 50% 48%,#05080999 0%,#0508096b 45%,transparent 72%);
+}
+body[data-route='/about'] .bw-entrance>*{position:relative}
+/* interaction.css pins the hero's pill to the bottom of the viewport. Relative positioning
+   above would turn that offset into a 15svh shift upward, over the paragraph. */
+body[data-route='/about'] .bw-entrance .pill-link{position:static;margin-top:34px}
+.bw-kicker{margin:0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8fa6a2}
+.bw-title{
+  margin:18px 0 0;font-weight:400;line-height:.9;color:#fbfdfc;
+  font-size:clamp(40px,7.2vw,112px);letter-spacing:.015em;
+  text-shadow:0 4px 60px #000c,0 1px 2px #0009;
+}
+body[data-route='/about'] .bw-title span{display:block}
+.bw-title span:last-child{color:var(--bw-accent)}
+.bw-tagline{
+  margin:24px 0 0;font-family:'Instrument Serif',Georgia,serif;font-style:italic;
+  font-size:clamp(19px,2.3vw,31px);color:#e3ece8;text-shadow:0 2px 24px #000a;
+}
+.bw-lede{
+  margin:26px auto 0;max-width:62ch;font-size:clamp(14.5px,1.15vw,16.5px);line-height:1.8;
+  color:#c3d2ce;text-shadow:0 2px 20px #000b;
+}
+.bw-hint{
+  margin:34px 0 0;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#7e9490;
+}
+@keyframes bw-rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.bw-entrance>*{animation:bw-rise .9s cubic-bezier(.2,.75,.25,1) backwards}
+.bw-entrance>:nth-child(1){animation-delay:.05s}
+.bw-entrance>:nth-child(2){animation-delay:.14s}
+.bw-entrance>:nth-child(3){animation-delay:.30s}
+.bw-entrance>:nth-child(4){animation-delay:.40s}
+.bw-entrance>:nth-child(5){animation-delay:.50s}
+.bw-entrance>:nth-child(6){animation-delay:.58s}
+
+/* ------------------------------------------------------------------- reading ---- */
+/* Everything below the entrance sits on a scrim that fades in over the first 180px and is
+   opaque from there down. The globe is part of the entrance, not of the reading: a bright data
+   plate drifting behind a results table was legible through even a 98% scrim. */
+
+.bw-reading{
+  position:relative;background:linear-gradient(#07090a00,#070a0bf2 90px,#070a0b 180px);
+  display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 clamp(28px,4vw,70px);
+  padding:70px clamp(20px,5vw,80px) 90px;
+}
+.bw-nav{
+  position:sticky;top:112px;align-self:start;display:flex;flex-direction:column;gap:2px;
+  border-left:1px solid var(--bw-line);
+}
+.bw-nav a{
+  padding:7px 0 7px 16px;font-size:13px;color:#8ba09c;border-left:1px solid transparent;
+  margin-left:-1px;transition:color .2s,border-color .2s;
+}
+.bw-nav a:hover{color:#f2f6f4;border-left-color:var(--bw-accent)}
+.guide-chapters{min-width:0;display:flex;flex-direction:column;gap:clamp(70px,8vw,120px)}
+
+.bw-sec{scroll-margin-top:96px;min-width:0}
+.bw-sec:focus{outline:0}
+.bw-sec h2{
+  margin:0 0 20px;font-weight:400;font-size:clamp(28px,3.4vw,47px);line-height:1.1;
+  letter-spacing:-.035em;color:#f4f8f6;max-width:18ch;
+}
+.bw-sub{margin:44px 0 12px;font-size:20px;font-weight:500;color:#eaf1ee}
+.bw-sec h4{margin:0 0 10px;font-size:11.5px;font-weight:600;letter-spacing:.14em;
+ text-transform:uppercase;color:var(--bw-dim)}
+.bw-sec p{max-width:68ch;line-height:1.85;font-size:15.5px;color:#cbd8d4}
+.bw-intro{font-size:17px!important;color:#dde7e3!important}
+.bw-dim{font-size:13.5px!important;line-height:1.75!important;color:var(--bw-dim)!important}
+.bw-note{
+  margin-top:26px;padding:20px 24px;border-left:2px solid var(--bw-accent);
+  background:#ffffff08;border-radius:0 10px 10px 0;font-size:14.5px!important;
+}
+.bw-sec a:not(.pill-link):not(.bw-ghost){color:var(--bw-accent);border-bottom:1px solid #edc3bd55}
+.bw-sec a:not(.pill-link):not(.bw-ghost):hover{border-bottom-color:var(--bw-accent)}
+abbr[title]{
+  text-decoration:underline dotted #ffffff4d;text-underline-offset:4px;cursor:help;
+}
+
+/* reveal */
+.bw-sec,.bw-step,.bw-folder,.bw-tile{opacity:0;transform:translateY(22px);
+ transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.bw-in{opacity:1;transform:none}
+.bw-step{transition-delay:.05s}.bw-step:nth-child(2){transition-delay:.12s}
+.bw-step:nth-child(3){transition-delay:.19s}.bw-step:nth-child(4){transition-delay:.26s}
+
+/* --------------------------------------------------------------------- steps ---- */
+
+.bw-steps{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:18px;
+ grid-template-columns:repeat(4,minmax(0,1fr))}
+.bw-step{position:relative;padding:22px 20px;border:1px solid var(--bw-line);border-radius:14px;
+ background:var(--bw-glass)}
+.bw-glyph{width:34px;height:34px;fill:none;stroke:var(--bw-green);stroke-width:1.6;
+ stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.bw-step .bw-n{position:absolute;top:20px;right:20px;font-size:12px;color:#6f8582;
+ font-variant-numeric:tabular-nums}
+.bw-step h3{margin:16px 0 7px;font-size:16px;font-weight:500;color:#f0f5f3;letter-spacing:-.01em}
+.bw-step p{margin:0;font-size:13.5px!important;line-height:1.65;color:var(--bw-dim)}
+
+/* ------------------------------------------------------------------ datasets ---- */
+
+.bw-folders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:32px 0 0}
+.bw-folder{
+  position:relative;display:block;text-align:left;padding:18px 20px 20px;min-height:0;
+  border:1px solid var(--bw-line);border-radius:18px;color:inherit;
+  background:linear-gradient(150deg,#ffffff12,#ffffff05 55%,#ffffff0a);
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+  box-shadow:inset 0 1px 0 #ffffff1f,0 18px 40px #0006;
+  transition:transform .32s cubic-bezier(.2,.8,.3,1),border-color .25s,box-shadow .32s;
+}
+.bw-folder:hover,.bw-folder:focus-visible{
+  background:linear-gradient(150deg,#ffffff1c,#ffffff09 55%,#ffffff10);
+  transform:translateY(-7px);border-color:#ffffff40;box-shadow:inset 0 1px 0 #ffffff2b,0 26px 54px #0008;
+  color:inherit;
+}
+.bw-folder:active{transform:translateY(-7px) scale(.985)}
+.bw-folder[aria-selected=true]{
+  border-color:var(--bw-accent);box-shadow:inset 0 0 0 1px #edc3bd4d,0 22px 48px #0007;
+}
+.bw-thumb{display:block;width:100%;height:50px;fill:none;overflow:visible}
+.bw-tl{stroke:#6f8f88;stroke-width:1.4;opacity:.75}
+.bw-td{fill:var(--bw-accent);opacity:.9}
+.bw-folder strong{display:block;margin-top:14px;font-size:27px;font-weight:400;
+ letter-spacing:-.03em;color:#f6faf8}
+.bw-folder span{display:block;margin-top:2px;font-size:12.5px;color:var(--bw-dim)}
+.bw-folder em{display:block;margin-top:9px;font-style:normal;font-size:11px;letter-spacing:.13em;
+ text-transform:uppercase;color:#7f9591}
+.bw-folder[aria-selected=true] em{color:var(--bw-accent)}
+
+.bw-panel{margin-top:20px;padding:26px 28px;border:1px solid var(--bw-line);border-radius:16px;
+ background:#ffffff07}
+.bw-panel:focus-visible{outline:2px solid var(--bw-accent);outline-offset:3px}
+.bw-panel h3{margin:0 0 12px;font-size:23px;font-weight:400;color:#f4f8f6}
+.bw-panel h3 span{font-size:13px;color:var(--bw-dim);margin-left:10px}
+.bw-label{margin:26px 0 10px!important;font-size:11px!important;letter-spacing:.14em;
+ text-transform:uppercase;color:var(--bw-dim)}
+.bw-split{display:flex;gap:3px;height:62px;overflow:hidden}
+.bw-part{display:flex;flex-direction:column;justify-content:center;padding:0 12px;min-width:0;
+ border-radius:6px;overflow:hidden}
+.bw-part em{font-style:normal;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+ opacity:.8;white-space:nowrap}
+.bw-part b{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bw-train{background:#2f6d59;color:#eafaf3}
+.bw-val{background:#4f6f7d;color:#eaf5fa}
+.bw-test{background:#8a5f5a;color:#fdeeec}
+
+/* ------------------------------------------------------------------- metrics ---- */
+
+.bw-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px 0 34px}
+.bw-tile{padding:20px;border:1px solid var(--bw-line);border-radius:14px;background:var(--bw-glass)}
+.bw-tile strong{display:flex;align-items:baseline;gap:9px;font-size:17px;font-weight:500;color:#f2f7f5}
+.bw-tile strong span{color:var(--bw-green);font-size:15px}
+.bw-tile p{margin:10px 0 0;font-size:13.5px!important;line-height:1.7;color:var(--bw-dim)}
+
+body[data-route='/about'] table{width:100%;border-collapse:collapse;font-size:14.5px}
+body[data-route='/about'] caption{
+  caption-side:bottom;margin-top:14px;text-align:left;font-size:12.5px;line-height:1.7;
+  color:var(--bw-dim);max-width:70ch;
+}
+body[data-route='/about'] th,body[data-route='/about'] td{
+  padding:13px 14px;text-align:right;border-bottom:1px solid var(--bw-line);
+  font-variant-numeric:tabular-nums;
+}
+body[data-route='/about'] thead th{
+  font-size:11px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--bw-dim);border-bottom-color:#ffffff33;
+}
+body[data-route='/about'] tbody th[scope=row]{text-align:left;font-weight:500;color:#f2f7f5}
+body[data-route='/about'] thead th:first-child{text-align:left}
+
+/* The two recorded validation values, shown as one bar inside another: the length that is
+   left is what the 150 epochs of training actually bought. */
+.bw-ck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0 14px}
+.bw-drop{margin:0;padding:18px;border:1px solid var(--bw-line);border-radius:14px;
+ background:var(--bw-glass)}
+.bw-drop figcaption{font-size:16px;color:#f0f5f3;letter-spacing:-.01em}
+.bw-track{position:relative;height:11px;margin:15px 0 14px}
+.bw-bar{position:absolute;left:0;top:0;height:100%;border-radius:999px}
+.bw-bar.bw-from{background:#ffffff17}
+.bw-bar.bw-to{background:var(--bw-green)}
+.bw-dropvals{margin:0;display:grid;gap:7px}
+.bw-dropvals div{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.bw-dropvals dt{font-size:11.5px;letter-spacing:.04em;color:#7f9591}
+.bw-dropvals dd{margin:0;font-size:15px;font-variant-numeric:tabular-nums;color:#cfdcd8}
+.bw-dropvals dd.bw-best{color:#9fe8c8}
+.bw-cut{margin:14px 0 0!important;padding-top:11px;border-top:1px solid var(--bw-line);
+ font-size:12px!important;letter-spacing:.05em;color:var(--bw-green)!important;
+ font-variant-numeric:tabular-nums}
+
+/* ------------------------------------------------------------------ compare ---- */
+/* Bars within one dataset share a scale; the three datasets do not share one with each other,
+   which is why each row is labelled and the axis is never drawn as if it were common. */
+.bw-compare{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+ gap:clamp(22px,3vw,44px);margin:26px 0 10px;padding:24px;border:1px solid var(--bw-line);
+ border-radius:16px;background:#0b1113a8}
+.bw-cmphead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+ margin:0 0 18px!important;padding-bottom:11px;border-bottom:1px solid var(--bw-line)}
+.bw-cmphead span{letter-spacing:.04em;text-transform:none;font-weight:400;color:#7f9591}
+.bw-cmprow+.bw-cmprow{margin-top:22px}
+.bw-cmprow h4{margin:0 0 9px!important;font-size:14px!important;letter-spacing:0!important;
+ text-transform:none!important;color:#eaf1ee!important;font-weight:500}
+.bw-cmpbar,.bw-cirow{display:grid;grid-template-columns:minmax(0,1fr) 46%  48px;gap:12px;
+ align-items:center;padding:3px 0}
+.bw-cmplabel{font-size:12.5px;color:var(--bw-dim);overflow-wrap:anywhere}
+.bw-cmptrack,.bw-citrack{position:relative;height:9px;border-radius:999px;background:#ffffff12}
+.bw-cmptrack i,.bw-citrack i{display:block;height:100%;border-radius:999px}
+.bw-cmp-base{background:#6b7f7c}
+.bw-cmp-this{background:var(--bw-accent)}
+.bw-cmp-paper{background:#8fb7d8}
+.bw-citrack u{position:absolute;top:-4px;width:2px;height:17px;background:#8fb7d8;
+ border-radius:2px;transform:translateX(-1px)}
+.bw-cmpbar b,.bw-cirow b{font-size:13px;font-weight:500;text-align:right;
+ font-variant-numeric:tabular-nums;color:#dfe9e6}
+.bw-ci{display:grid;gap:10px}
+.bw-ci+p{margin-top:18px!important}
+
+
+.bw-aside{margin-top:30px;padding-top:18px;border-top:1px solid var(--bw-line)}
+.bw-aside summary{cursor:pointer;font-size:14px;color:var(--bw-accent);padding:4px 0}
+.bw-aside p{margin:14px 0 18px}
+.bw-mini{max-width:560px}
+
+/* ------------------------------------------------------------------ evidence ---- */
+
+.bw-res{display:grid;gap:10px;margin:22px 0 16px;max-width:640px}
+.bw-resrow{display:grid;grid-template-columns:minmax(0,1fr) 140px 44px;gap:14px;align-items:center}
+.bw-reslabel{font-size:13.5px;color:#cbd8d4}
+.bw-resbar{height:8px;border-radius:999px;background:#ffffff14;overflow:hidden}
+.bw-resbar i{display:block;height:100%;border-radius:999px}
+.bw-exact{background:#79d9b6}.bw-target{background:#8fb7d8}
+.bw-compound{background:#c2a7dd}.bw-fallback{background:#d8a56f}
+.bw-resrow b{font-size:13.5px;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+
+/* -------------------------------------------------------------------- ending ---- */
+
+.bw-end{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 22px}
+.bw-ghost{display:inline-flex;align-items:center;padding:12px 24px;border-radius:50px;
+ border:1px solid #ffffff3d;font-size:14px;color:#eef4f1;transition:background .25s,border-color .25s}
+.bw-ghost:hover{background:#ffffff14;border-color:#ffffff6b}
+.bw-cite{font-size:13px!important;line-height:1.75!important;color:var(--bw-dim)!important;
+ max-width:62ch}
+.bw-sources{margin-top:30px;border-top:1px solid var(--bw-line)}
+.bw-sources a{display:flex;align-items:center;justify-content:space-between;gap:20px;
+ padding:20px 2px;border-bottom:1px solid var(--bw-line);font-size:18px;color:#eef4f1!important;
+ border-left:0!important}
+.bw-sources a:hover{color:var(--bw-accent)!important}
+.bw-sources small{display:block;margin-top:5px;font-size:13px;color:var(--bw-dim)}
+
+/* -------------------------------------------------------------- responsive ---- */
+
+@media(max-width:1180px){
+  .bw-reading{grid-template-columns:minmax(0,1fr)}
+  .bw-nav{position:static;flex-direction:row;flex-wrap:wrap;border-left:0;border-bottom:1px solid
+   var(--bw-line);padding-bottom:16px;margin-bottom:46px;gap:6px 18px}
+  .bw-nav a{padding:4px 0;border-left:0}
+  .bw-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bw-compare{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:860px){
+  .bw-folders,.bw-tiles,.bw-ck{grid-template-columns:minmax(0,1fr)}
+  .bw-split{height:auto;flex-direction:column;gap:6px}
+  .bw-part{flex-direction:row;justify-content:space-between;gap:14px;padding:11px 14px}
+  .bw-compare{padding:18px}
+  /* Narrow enough that a label beside its bar leaves room for neither, so the label moves
+     above the bar and the value stays on the bar's line. */
+  .bw-cmpbar,.bw-cirow{grid-template-columns:minmax(0,1fr) 48px;gap:4px 12px}
+  .bw-cmplabel{grid-column:1/-1}
+  .bw-resrow{grid-template-columns:minmax(0,1fr) 72px 42px;gap:10px}
+}
+@media(max-width:640px){
+  .bw-steps{grid-template-columns:minmax(0,1fr)}
+  body[data-route='/about'] .bw-entrance{padding:118px 7vw 110px}
+  body[data-route='/about'] th,body[data-route='/about'] td{padding:11px 8px;font-size:13.5px}
+  .bw-reading{padding:50px 6vw 70px}
+}
+@media(prefers-reduced-motion:reduce){
+  .bw-entrance>*{animation:none}
+  .bw-sec,.bw-step,.bw-folder,.bw-tile{opacity:1;transform:none;transition:none}
+  .bw-folder:hover,.bw-folder:focus-visible,.bw-folder:active{transform:none}
+}

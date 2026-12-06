@@ -1,0 +1,27 @@
+{
+  "name": "bindsight-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5175",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4175",
+    "test": "node tests/private-routes.mjs && node tests/dataset-samples.mjs && node tests/example-pair.mjs && node tests/typed-pair.mjs && node tests/assist-chat.mjs && node tests/regression.mjs",
+    "test:routes": "node tests/private-routes.mjs",
+    "test:samples": "node tests/dataset-samples.mjs",
+    "test:example": "node tests/example-pair.mjs",
+    "test:typed": "node tests/typed-pair.mjs",
+    "test:assist": "node tests/assist-chat.mjs",
+    "test:regression": "node tests/regression.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.12.5",
+    "jspdf": "^4.2.1",
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.51.1",
+    "vite": "5.4.11"
+  }
+}
